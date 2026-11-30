@@ -341,7 +341,7 @@ p4a.branch = develop
 #p4a.commit = HEAD
 
 # (str) python-for-android git clone directory
-p4a.source_dir = /home/pablo/p4a
+# p4a.source_dir = /home/pablo/p4a
 
 # (str) The directory in which python-for-android should look for your own build recipes (if any)
 #p4a.local_recipes =
