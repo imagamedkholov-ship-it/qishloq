@@ -42,7 +42,12 @@ jobs:
           log_level = 2
           warn_on_root = 1
           EOF
-          cat buildozer.spec
+      - name: Accept SDK licenses
+        run: |
+          mkdir -p ~/.android/licenses
+          echo "8933bad161af4178b1185d1a37fbf41ea5269c" > ~/.android/licenses/android-sdk-license
+          echo "84831b9409646a918e30573bab4c9c9d1d8d" > ~/.android/licenses/android-sdk-preview-license
+          echo "d56f5187479451eabf01fb78af6dfcb131a648" > ~/.android/licenses/android-sdk-license
       - name: Build APK
         run: buildozer -v android debug
       - name: Upload APK
