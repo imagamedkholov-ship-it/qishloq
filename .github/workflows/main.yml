@@ -1,5 +1,4 @@
 name: Build APK
-
 on:
   push:
     branches: [ main ]
@@ -7,44 +6,36 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: kivy/buildozer:latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Create clean spec
-        shell: bash
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
         run: |
-          rm -f buildozer.spec
-          echo '[app]' > buildozer.spec
-          echo 'title = Qishloq' >> buildozer.spec
-          echo 'package.name = qishloq' >> buildozer.spec
-          echo 'package.domain = org.test' >> buildozer.spec
-          echo 'source.dir = .' >> buildozer.spec
-          echo 'source.include_exts = py,png,jpg,kv,atlas' >> buildozer.spec
-          echo 'version = 0.1' >> buildozer.spec
-          echo 'requirements = python3,kivy' >> buildozer.spec
-          echo 'orientation = portrait' >> buildozer.spec
-          echo 'fullscreen = 0' >> buildozer.spec
-          echo 'android.api = 33' >> buildozer.spec
-          echo 'android.minapi = 21' >> buildozer.spec
-          echo 'android.ndk = 25b' >> buildozer.spec
-          echo 'android.archs = arm64-v8a,armeabi-v7a' >> buildozer.spec
-          echo 'android.accept_sdk_license = True' >> buildozer.spec
-          echo '[buildozer]' >> buildozer.spec
-          echo 'log_level = 2' >> buildozer.spec
-          echo 'warn_on_root = 1' >> buildozer.spec
+          sudo apt update
+          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36
+
       - name: Build APK
         run: |
-          echo y | buildozer android debug > build.log 2>&1 || true
-          tail -n 300 build.log
-      - name: Upload log
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
+          yes | buildozer -v android debug > build.log 2>&1 || true
+          tail -n 300 build.log || true
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Qishloq-APK
           path: bin/*.apk
+          if-no-files-found: warn
+
+      - name: Upload build log
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
