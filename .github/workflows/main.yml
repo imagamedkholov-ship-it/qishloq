@@ -10,7 +10,7 @@ jobs:
       image: kivy/buildozer:latest
     steps:
       - uses: actions/checkout@v4
-            - name: Create clean spec
+      - name: Create clean spec
         shell: bash
         run: |
           rm -f buildozer.spec
