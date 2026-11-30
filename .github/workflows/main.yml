@@ -35,7 +35,6 @@ jobs:
           android.api = 33
           android.minapi = 21
           android.ndk = 25b
-          android.sdk = 33
           android.archs = arm64-v8a,armeabi-v7a
           android.accept_sdk_license = True
           [buildozer]
@@ -45,11 +44,14 @@ jobs:
       - name: Accept SDK licenses
         run: |
           mkdir -p ~/.android/licenses
-          echo "8933bad161af4178b1185d1a37fbf41ea5269c" > ~/.android/licenses/android-sdk-license
-          echo "84831b9409646a918e30573bab4c9c9d1d8d" > ~/.android/licenses/android-sdk-preview-license
-          echo "d56f5187479451eabf01fb78af6dfcb131a648" > ~/.android/licenses/android-sdk-license
+          mkdir -p ~/.buildozer/android/platform/android-sdk/licenses
+          for d in ~/.android/licenses ~/.buildozer/android/platform/android-sdk/licenses; do
+            echo "8933bad161af4178b1185d1a37fbf41ea5269c" > $d/android-sdk-license
+            echo "84831b9409646a918e30573bab4c9c9d1d8d" > $d/android-sdk-preview-license
+            echo "d56f5187479451eabf01fb78af6dfcb131a648" >> $d/android-sdk-license
+          done
       - name: Build APK
-        run:  yes | buildozer -v android debug
+        run: yes | buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
