@@ -10,11 +10,28 @@ jobs:
       image: kivy/buildozer:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create clean spec
+            - name: Create clean spec
         shell: bash
         run: |
           rm -f buildozer.spec
-          printf '%s\n' '[app]' 'title = Qishloq' 'package.name = qishloq' 'package.domain = org.test' 'source.dir = .' 'source.include_exts = py,png,jpg,kv,atlas' 'version = 0.1' 'requirements = python3,kivy' 'orientation = portrait' 'fullscreen = 0' 'android.api = 33' 'android.minapi = 21' 'android.ndk = 25b' 'android.archs = arm64-v8a,armeabi-v7a' 'android.accept_sdk_license = True' '[buildozer]' 'log_level = 2' 'warn_on_root = 1' > buildozer.spec
+          echo '[app]' > buildozer.spec
+          echo 'title = Qishloq' >> buildozer.spec
+          echo 'package.name = qishloq' >> buildozer.spec
+          echo 'package.domain = org.test' >> buildozer.spec
+          echo 'source.dir = .' >> buildozer.spec
+          echo 'source.include_exts = py,png,jpg,kv,atlas' >> buildozer.spec
+          echo 'version = 0.1' >> buildozer.spec
+          echo 'requirements = python3,kivy' >> buildozer.spec
+          echo 'orientation = portrait' >> buildozer.spec
+          echo 'fullscreen = 0' >> buildozer.spec
+          echo 'android.api = 33' >> buildozer.spec
+          echo 'android.minapi = 21' >> buildozer.spec
+          echo 'android.ndk = 25b' >> buildozer.spec
+          echo 'android.archs = arm64-v8a,armeabi-v7a' >> buildozer.spec
+          echo 'android.accept_sdk_license = True' >> buildozer.spec
+          echo '[buildozer]' >> buildozer.spec
+          echo 'log_level = 2' >> buildozer.spec
+          echo 'warn_on_root = 1' >> buildozer.spec
           [app]
           title = Qishloq
           package.name = qishloq
