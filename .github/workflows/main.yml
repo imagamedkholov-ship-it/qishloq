@@ -6,18 +6,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    container:
+      image: kivy/buildozer:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-      - name: Install dependencies
-        run: |
-          sudo apt update
-          sudo apt install -y python3-pip openjdk-17-jdk zip unzip git autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip install --upgrade pip
-          pip install buildozer==1.4.0 cython==0.29.36
       - name: Create clean spec
         run: |
           rm -f buildozer.spec
@@ -41,17 +33,8 @@ jobs:
           log_level = 2
           warn_on_root = 1
           EOF
-      - name: Accept SDK licenses
-        run: |
-          mkdir -p ~/.android/licenses
-          mkdir -p ~/.buildozer/android/platform/android-sdk/licenses
-          for d in ~/.android/licenses ~/.buildozer/android/platform/android-sdk/licenses; do
-            echo "8933bad161af4178b1185d1a37fbf41ea5269c" > $d/android-sdk-license
-            echo "84831b9409646a918e30573bab4c9c9d1d8d" > $d/android-sdk-preview-license
-            echo "d56f5187479451eabf01fb78af6dfcb131a648" >> $d/android-sdk-license
-          done
       - name: Build APK
-        run: yes | buildozer -v android debug
+        run: buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
