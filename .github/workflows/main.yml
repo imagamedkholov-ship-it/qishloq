@@ -34,7 +34,7 @@ jobs:
           warn_on_root = 1
           EOF
            - name: Build APK
-        run: echo y | buildozer -v android debug
+             run: echo y | buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
